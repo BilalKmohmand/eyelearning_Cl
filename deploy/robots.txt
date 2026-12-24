@@ -1,4 +1,18 @@
-User-agent: *
+User-Agent: *
 Allow: /
+Disallow: /api/
 
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-SearchBot
+User-Agent: PerplexityBot
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: Bingbot
+Allow: /
+Disallow: /api/
+
+Host: https://www.myeyelevelhicksville.com
 Sitemap: https://www.myeyelevelhicksville.com/sitemap.xml

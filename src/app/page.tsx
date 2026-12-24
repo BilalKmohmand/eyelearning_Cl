@@ -4,7 +4,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageCta } from "@/components/PageCta";
 import { schemasForPage } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import { PROGRAM_PAGES } from "@/lib/programs";
 import { PARENT_REVIEWS, SITE } from "@/lib/site";
+import { TOWNS, townPath } from "@/lib/towns";
 
 export const metadata = buildMetadata("home");
 
@@ -161,6 +163,46 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Learning center overview + every program (internal links) */}
+      <section className="py-14 sm:py-16 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-700 mb-3">
+              Learning center · Hicksville, Long Island
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
+              Hicksville&rsquo;s Math &amp; English learning center for every age
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+              Eye Level Learning Center of Hicksville is a tutoring and learning
+              center at 760 S Broadway serving Nassau County families. From
+              Pre-K phonics and number sense to middle school essays and high
+              school math, every child starts with a free diagnostic level test
+              and a plan built around what they are ready for.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Whether you are searching for a math tutor, a reading tutor,
+              after-school tutoring, or enrichment for an advanced learner near
+              Hicksville, our one-to-one coaching and step-by-step curriculum
+              keep progress steady and visible.
+            </p>
+          </div>
+          <ul className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
+            {PROGRAM_PAGES.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/${p.slug}/`}
+                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 hover:border-amber-400 hover:bg-white transition-colors"
+                >
+                  <span>{p.label}</span>
+                  <span aria-hidden="true" className="text-amber-600">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Real Google parent reviews */}
       <section className="py-14 sm:py-16 bg-white border-y border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -221,8 +263,15 @@ export default function HomePage() {
               Visit us in Hicksville, NY
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              We serve families from Hicksville, Plainview, Bethpage, Syosset,
-              Jericho, Westbury, Levittown, and Old Bethpage.
+              We serve families from Hicksville and nearby Long Island towns:{" "}
+              {TOWNS.map((t, i) => (
+                <span key={t.slug}>
+                  <Link href={townPath(t.slug)} className="text-slate-900 underline decoration-slate-300 underline-offset-2 hover:text-amber-700">
+                    {t.name}
+                  </Link>
+                  {i < TOWNS.length - 1 ? ", " : "."}
+                </span>
+              ))}
             </p>
             <address className="not-italic text-slate-900 font-semibold">
               {SITE.address.full}

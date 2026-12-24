@@ -23,11 +23,26 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Math & English Tutoring | Hicksville, NY",
+    default: "Eye Level Learning Center of Hicksville, NY | Math & English",
     template: "%s",
   },
   description:
-    "Eye Level Learning Center of Hicksville offers Math and English tutoring for Pre-K–12. Book a free level test.",
+    "Learning center in Hicksville, NY for Math & English tutoring, Pre-K–12. Book a free level test at 760 S Broadway.",
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  publisher: SITE.name,
+  category: "education",
+  formatDetection: { telephone: true, address: true },
+  // Paste the codes from Google Search Console / Bing Webmaster Tools
+  // (HTML tag method) into these env vars on Vercel, then redeploy.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+      : {}),
+  },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-touch-icon.png" }],

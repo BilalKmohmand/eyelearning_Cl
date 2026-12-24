@@ -1,3 +1,5 @@
+import { TOWNS } from "./towns";
+
 export const SITE = {
   name: "Eye Level Learning Center of Hicksville",
   shortName: "Eye Level Hicksville",
@@ -41,16 +43,8 @@ export const SITE = {
   gradeRange: "Pre-K through Grade 12",
   cta: "Book a free level test",
   ctaShort: "Book Free Level Test",
-  serviceArea: [
-    "Hicksville",
-    "Plainview",
-    "Bethpage",
-    "Syosset",
-    "Jericho",
-    "Westbury",
-    "Levittown",
-    "Old Bethpage",
-  ],
+  email: "eyelevelhicksville@gmail.com",
+  serviceArea: ["Hicksville", ...TOWNS.map((t) => t.name)],
   social: {
     // Local Hicksville pages (Facebook username is misspelled "hicskville" on Meta — link to the live page)
     facebook: "https://www.facebook.com/eyelevelhicskville/",
@@ -202,10 +196,10 @@ export const PAGE_SEO: Record<
 > = {
   home: {
     path: "/",
-    title: "Math & English Tutoring | Hicksville, NY",
+    title: "Eye Level Learning Center of Hicksville, NY | Math & English",
     description:
-      "Eye Level Learning Center of Hicksville offers Math and English tutoring for Pre-K–12. Book a free level test at 760 S Broadway.",
-    ogTitle: "Eye Level Learning Center of Hicksville",
+      "Learning center in Hicksville, NY for Math & English tutoring, Pre-K–12. Serving Plainview, Bethpage, Syosset, Jericho & Levittown. Free level test.",
+    ogTitle: "Eye Level Learning Center of Hicksville — Math & English Tutoring",
     ogDescription:
       "Neighborhood Math and English tutoring in Hicksville, NY. Book a free level test and consultation.",
   },
@@ -229,7 +223,7 @@ export const PAGE_SEO: Record<
   },
   levelTest: {
     path: "/free-level-test/",
-    title: "Free Math Level Test | Hicksville, NY",
+    title: "Free Level Test – Math & English | Hicksville, NY",
     description:
       "Book a free diagnostic level test and consultation at Eye Level Learning Center of Hicksville. Call (516) 597-5300.",
     ogTitle: "Free Level Test in Hicksville, NY",
@@ -247,7 +241,7 @@ export const PAGE_SEO: Record<
   },
   contact: {
     path: "/contact/",
-    title: "Contact | Learning Center Hicksville, NY",
+    title: "Contact & Directions | Learning Center Hicksville, NY",
     description:
       "Visit 760 S Broadway, Hicksville, NY 11801 or call (516) 597-5300. Hours, directions, and how to book a free level test.",
     ogTitle: "Contact Eye Level Learning Center of Hicksville",

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import { GUIDES, guidePath } from "@/lib/guides";
+import { PROGRAM_LINKS } from "@/lib/links";
 import { SITE } from "@/lib/site";
+import { TOWNS, townPath } from "@/lib/towns";
 
 export function Footer() {
   return (
@@ -88,14 +91,20 @@ export function Footer() {
             <h2 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">
               Nearby Towns We Serve
             </h2>
-            <div className="text-xs text-slate-300 flex flex-wrap gap-x-2 gap-y-1 mb-6">
-              {SITE.serviceArea.map((town, idx) => (
-                <span key={town}>
-                  {town}
-                  {idx < SITE.serviceArea.length - 1 ? " ·" : ""}
-                </span>
+            <ul className="text-xs text-slate-300 flex flex-wrap gap-x-3 gap-y-1.5 mb-6">
+              {TOWNS.map((town) => (
+                <li key={town.slug}>
+                  <Link href={townPath(town.slug)} className="hover:text-amber-400 transition-colors">
+                    {town.name}
+                  </Link>
+                </li>
               ))}
-            </div>
+              <li>
+                <Link href="/areas-we-serve/" className="text-amber-400 hover:underline">
+                  All areas →
+                </Link>
+              </li>
+            </ul>
             <h3 className="text-white text-xs font-semibold uppercase tracking-wider mb-2">
               Hicksville social
             </h3>
@@ -120,6 +129,37 @@ export function Footer() {
                   Corporate center listing
                 </a>
               </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pb-10 mb-2 border-t border-slate-800 pt-10">
+          <div>
+            <h2 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">
+              Programs &amp; tutoring
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs">
+              {PROGRAM_LINKS.map((l) => (
+                <li key={l.path}>
+                  <Link href={l.path} className="hover:text-white transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">
+              <Link href="/parent-guides/" className="hover:text-amber-400">Parent guides</Link>
+            </h2>
+            <ul className="space-y-2 text-xs">
+              {GUIDES.map((g) => (
+                <li key={g.slug}>
+                  <Link href={guidePath(g.slug)} className="hover:text-white transition-colors">
+                    {g.h1}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

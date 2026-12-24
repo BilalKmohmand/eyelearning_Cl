@@ -33,3 +33,10 @@ Update the same NAP on:
 3. Confirm FAQ, Organization/LocalBusiness-related, Breadcrumb, and Service detections where expected; fix errors before launch
 4. Cross-check with the [Schema Markup Validator](https://validator.schema.org/) by URL or JSON-LD paste
 5. Re-test after any copy change that affects FAQ answers (schema text must match visible answers exactly)
+
+## Indexing (added Dec 2026 SEO expansion)
+- [ ] Google Search Console → add property `https://www.myeyelevelhicksville.com` → HTML tag method → put the `content` value in Vercel env `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` → redeploy → Verify
+- [ ] Submit `sitemap.xml` (42 URLs), then URL Inspection → Request indexing for the home page, `/learning-center-hicksville/`, `/areas-we-serve/` and the top town pages
+- [ ] Bing Webmaster Tools → import from Search Console (or `NEXT_PUBLIC_BING_SITE_VERIFICATION`)
+- [ ] After every deploy: `npm run indexnow` (pings Bing/Yandex/IndexNow with every sitemap URL; key file is in `public/`)
+- [ ] Google Business Profile: add all program names as Services and list the towns from `/areas-we-serve/` as service areas
