@@ -6,35 +6,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  async redirects() {
-    return [
-      {
-        source: "/US/index.do",
-        destination: "/",
-        statusCode: 301,
-      },
-      {
-        source: "/US/programs/math.do",
-        destination: "/math-tutoring-hicksville/",
-        statusCode: 301,
-      },
-      {
-        source: "/US/programs/english.do",
-        destination: "/english-tutoring-hicksville/",
-        statusCode: 301,
-      },
-      {
-        source: "/US/customer/contact-us.do",
-        destination: "/contact/",
-        statusCode: 301,
-      },
-      {
-        source: "/US/footer/faq.do",
-        destination: "/faq/",
-        statusCode: 301,
-      },
-    ];
-  },
+  // Legacy /US/*.do URLs are redirected in src/middleware.ts (query string dropped).
   skipTrailingSlashRedirect: false,
   async headers() {
     return [
